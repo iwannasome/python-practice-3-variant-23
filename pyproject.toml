@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-practice-3-variant-23"
+version = "1.0.0"
+description = "Stage 1 queued EAN-13 SVG web service"
+requires-python = ">=3.11"
+dependencies = ["python-barcode==0.15.1"]
+
+[project.scripts]
+practice3 = "practice3.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "C90", "N"]
+
+[tool.ruff.lint.pep8-naming]
+ignore-names = ["do_GET", "do_POST", "do_PUT", "do_DELETE"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.coverage.run]
+source = ["practice3"]
+branch = true
+patch = ["subprocess"]
+
+[tool.coverage.report]
+show_missing = true
